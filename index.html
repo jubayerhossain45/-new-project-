@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Password Generator</title>
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class=" bg-amber-200 h-133 w-auto align-middle justify-center">
+<div class="text-center gap-x-3 ">
+  <div><h2 class="font-bold text-4xl ">Automatic Password Generator</h2></div>
+
+ <div class="mt-9 font-bold text-2xl"> <label>Password Length:</label> 
+  <input type="number" id="length"><br><br>               
+  <input type="checkbox" id="uppercase" checked> Uppercase<br>
+  <input type="checkbox" id="lowercase" checked> Lowercase<br>
+  <input type="checkbox" id="numbers" checked> Numbers<br>
+  <input type="checkbox" id="symbols"> Symbols<br><br></div>
+
+  <div><button class="btn btn-primary font-bold " onclick="generatePassword()">Generate Password</button></div>
+
+  <h2 class="mt-7 font-bold text-2xl text-amber-900" id="result"></h2></div>
+
+  <script>
+    function generatePassword() {
+      let length = document.getElementById("length").value;
+      let upper = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+      let lower = "abcdefghijklmnopqrstuvwxyz";
+      let numbers = "0123456789";
+      let symbols = "!@#$%^&*()_+";
+
+      let allChars = "";
+
+      if (document.getElementById("uppercase").checked) {
+        allChars += upper;
+      }
+      if (document.getElementById("lowercase").checked) {
+        allChars += lower;
+      }
+      if (document.getElementById("numbers").checked) {
+        allChars += numbers;
+      }
+      if (document.getElementById("symbols").checked) {
+        allChars += symbols;
+      }
+
+      let password = "";
+
+      for (let i = 0; i < length; i++) {
+        let randomIndex = Math.floor(Math.random() * allChars.length);
+        password += allChars[randomIndex];
+      }
+
+      document.getElementById("result").innerText = password;
+    }
+  </script>
+
+</body>
+</html>
